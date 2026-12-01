@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>UnGeste</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f4f6ff;
+  color: #20243a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  box-shadow: 0 20px 60px rgba(50,60,120,.10);
+  animation: fade 0.4s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  background: #5368e8;
+  color: white;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.brand-name {
+  font-size: 23px;
+  font-weight: bold;
+  color: #30395e;
+}
+
+h1 {
+  text-align: center;
+  font-size: 28px;
+  margin: 15px 0;
+}
+
+.description {
+  color: #7b8298;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.amount-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.amount-buttons button {
+  padding: 17px;
+  border-radius: 13px;
+  border: 1px solid #e0e5f5;
+  background: white;
+  color: #30395e;
+  font-size: 18px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.amount-buttons button:hover,
+.amount-buttons button.active {
+  background: #edf0ff;
+  border-color: #5368e8;
+  color: #5368e8;
+}
+
+label {
+  display: block;
+  margin-top: 25px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #e0e5f5;
+  border-radius: 13px;
+  margin-top: 10px;
+  font-size: 18px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #5368e8;
+}
+
+.primary {
+  width: 100%;
+  background: #5368e8;
+  color: white;
+  padding: 17px;
+  border: none;
+  border-radius: 13px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: .2s;
+}
+
+.primary:hover {
+  background: #4054d0;
+}
+
+.secondary {
+  width: 100%;
+  background: #edf0ff;
+  color: #5368e8;
+  padding: 15px;
+  border: none;
+  border-radius: 13px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.secondary:hover {
+  background: #e1e6ff;
+}
+
+.footer {
+  text-align: center;
+  color: #9aa0b2;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+.hidden {
+  display: none;
+}
+
+.summary {
+  background: #f5f6fb;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 25px;
+}
+
+.summary p {
+  margin: 8px 0;
+}
+
+.total {
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #5368e8;
+  margin-top: 15px;
+}
+
+.demo {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #5368e8, #8392ff);
+  color: white;
+}
+
+.demo-number {
+  font-size: 20px;
+  letter-spacing: 3px;
+  margin: 25px 0;
+}
+
+.notice {
+  background: #f5f6fb;
+  padding: 16px;
+  border-radius: 13px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #626b85;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+
+<div id="page1">
+
+  <div class="brand">
+    <div class="brand-icon">♥</div>
+    <div class="brand-name">UnGeste</div>
+  </div>
+
+  <h1>Chaque geste compte.</h1>
+
+  <p class="description">
+    Choisissez le montant de votre contribution.
+  </p>
+
+  <div class="amount-buttons">
+    <button onclick="choose(5,this)">5 €</button>
+    <button onclick="choose(10,this)">10 €</button>
+    <button onclick="choose(20,this)">20 €</button>
+    <button onclick="choose(50,this)">50 €</button>
+  </div>
+
+  <label for="amount">Montant libre</label>
+
+  <input
+    type="number"
+    id="amount"
+    min="1"
+    step="0.01"
+    placeholder="Montant en euros"
+    oninput="clearButtons()"
+  >
+
+  <button class="primary" onclick="next()">
+    Continuer
+  </button>
+
+  <div class="footer">
+    Prototype de démonstration
+  </div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="hidden">
+
+  <div class="brand">
+    <div class="brand-icon">♥</div>
+    <div class="brand-name">UnGeste</div>
+  </div>
+
+  <h1>Votre contribution</h1>
+
+  <p class="description">
+    Vérifiez le montant avant de continuer.
+  </p>
+
+  <div class="summary">
+    <p>Bénéficiaire présenté : Sacha</p>
+    <p>Montant sélectionné :</p>
+
+    <div class="total" id="total"></div>
+  </div>
+
+  <div class="demo">
+    <strong>MODE DEMONSTRATION</strong>
+    <div class="demo-number">•••• •••• •••• ••••</div>
+    <div>Simulation de paiement</div>
+  </div>
+
+  <div class="notice">
+    Cette page est une démonstration.
+    Aucune donnée bancaire n'est collectée
+    et aucune transaction réelle n'est effectuée.
+  </div>
+
+  <button class="primary" onclick="finish()">
+    Simuler la confirmation
+  </button>
+
+  <button class="secondary" onclick="back()">
+    Retour
+  </button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="hidden">
+
+  <div class="brand">
+    <div class="brand-icon">✓</div>
+    <div class="brand-name">UnGeste</div>
+  </div>
+
+  <h1>Merci !</h1>
+
+  <p class="description">
+    La simulation est terminée.
+  </p>
+
+  <div class="summary">
+    <p>Montant simulé :</p>
+    <div class="total" id="finalTotal"></div>
+  </div>
+
+  <div class="notice">
+    Aucun paiement réel n'a été effectué.
+  </div>
+
+  <button class="primary" onclick="restart()">
+    Recommencer
+  </button>
+
+</div>
+
+</div>
+
+<script>
+
+let amountChosen = 0;
+
+function choose(amount, button) {
+  amountChosen = amount;
+  document.getElementById("amount").value = amount;
+
+  document.querySelectorAll(".amount-buttons button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+}
+
+function clearButtons() {
+  amountChosen = 0;
+
+  document.querySelectorAll(".amount-buttons button")
+    .forEach(b => b.classList.remove("active"));
+}
+
+function next() {
+  let amount = Number(document.getElementById("amount").value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Veuillez saisir un montant valide.");
+    return;
+  }
+
+  amountChosen = amount;
+
+  document.getElementById("total").textContent =
+    amount.toFixed(2) + " €";
+
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+}
+
+function finish() {
+  document.getElementById("finalTotal").textContent =
+    amountChosen.toFixed(2) + " €";
+
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page3").classList.remove("hidden");
+}
+
+function back() {
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page1").classList.remove("hidden");
+}
+
+function restart() {
+  document.getElementById("page3").classList.add("hidden");
+  document.getElementById("page1").classList.remove("hidden");
+
+  document.getElementById("amount").value = "";
+  amountChosen = 0;
+}
+
+</script>
+
+</body>
+</html>
